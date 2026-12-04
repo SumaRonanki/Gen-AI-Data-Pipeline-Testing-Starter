@@ -1,0 +1,9 @@
+sale_id,product,units,unit_price,region
+S-1001,Notebook,3,4.50,East
+S-1002,Pen,10,1.25,West
+S-1003,Folder,5,2.00,North
+S-1004,Notebook,2,4.50,South
+S-1005,Pen,8,1.25,East
+S-1006,Folder,1,2.00,West
+S-1007,Notebook,4,4.50,North
+S-1008,Pen,6,1.25,South

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "checks": [
+    {"id": "order_id_present", "op": "not_null", "column": "order_id", "rationale": "Every order needs an identifier."},
+    {"id": "order_id_unique", "op": "unique", "column": "order_id", "rationale": "Order identifiers must be unique."},
+    {"id": "order_date_parseable", "op": "type", "column": "order_date", "dtype": "datetime", "allow_missing": false, "rationale": "Order dates must be present and valid."},
+    {"id": "quantity_numeric", "op": "type", "column": "quantity", "dtype": "numeric", "allow_missing": false, "rationale": "Quantity must be numeric."},
+    {"id": "quantity_nonnegative", "op": "range", "column": "quantity", "min": 0, "rationale": "Quantity cannot be negative."},
+    {"id": "unit_price_numeric", "op": "type", "column": "unit_price", "dtype": "numeric", "allow_missing": false, "rationale": "Unit price must be numeric."},
+    {"id": "unit_price_nonnegative", "op": "range", "column": "unit_price", "min": 0, "rationale": "Unit price cannot be negative."},
+    {"id": "status_domain", "op": "allowed_values", "column": "status", "values": ["new", "paid", "shipped", "cancelled", "on_hold"], "rationale": "Status must be a documented order state."}
+  ]
+}

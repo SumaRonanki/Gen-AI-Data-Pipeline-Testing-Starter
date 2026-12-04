@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "checks": [
+    {"id": "invoice_present", "op": "not_null", "column": "Invoice", "rationale": "Every transaction line should have an invoice reference."},
+    {"id": "stock_code_present", "op": "not_null", "column": "StockCode", "rationale": "Every transaction line should have a stock code."},
+    {"id": "quantity_numeric", "op": "type", "column": "Quantity", "dtype": "numeric", "rationale": "Quantity should be numeric while negative values remain valid for returns."},
+    {"id": "price_nonnegative", "op": "range", "column": "Price", "min": 0, "rationale": "Unit price should not be negative."},
+    {"id": "invoice_date_parseable", "op": "type", "column": "InvoiceDate", "dtype": "datetime", "rationale": "Invoice date should parse as a date/time."},
+    {"id": "price_numeric", "op": "type", "column": "Price", "dtype": "numeric", "rationale": "Unit price should be numeric; zero-price rows are retained."},
+    {"id": "customer_id_numeric_when_present", "op": "type", "column": "Customer ID", "dtype": "numeric", "allow_missing": true, "rationale": "Present customer IDs should be numeric while missing IDs remain allowed."},
+    {"id": "description_text_when_present", "op": "type", "column": "Description", "dtype": "string", "allow_missing": true, "rationale": "Present descriptions should be text while missing descriptions remain allowed."}
+  ]
+}

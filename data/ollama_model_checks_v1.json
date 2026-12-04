@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "1",
+      "op": "not_null",
+      "rationale": "The column \"InvoiceDate\" is not null in all rows.",
+      "column": "InvoiceDate"
+    },
+    {
+      "id": "2",
+      "op": "type",
+      "rationale": "The column \"Description\" is of type object in all rows.",
+      "column": "Description",
+      "dtype": "string"
+    },
+    {
+      "id": "3",
+      "op": "allowed_values",
+      "rationale": "The column \"Country\" is not empty in all rows.",
+      "column": "Country",
+      "values": [
+        "United Kingdom",
+        "EIRE",
+        "Germany",
+        "France",
+        "Netherlands",
+        "Finland",
+        "United Arab Emirates",
+        "Cyprus",
+        "Switzerland",
+        "Bermuda",
+        "Hong Kong",
+        "Singapore",
+        "Belgium",
+        "Italy",
+        "Bahrain",
+        "Portugal",
+        "Poland",
+        "Unspecified",
+        "Sweden",
+        "West Indies",
+        "Channel Islands",
+        "Iceland",
+        "Greece",
+        "Lithuania",
+        "Israel",
+        "Lebanon",
+        "Japan",
+        "Saudi Arabia",
+        "Austria",
+        "Norway",
+        "Czech Republic"
+      ]
+    },
+    {
+      "id": "4",
+      "op": "range",
+      "rationale": "The column \"Quantity\" is within the valid range in all rows.",
+      "column": "Quantity",
+      "min": 0,
+      "max": 1000
+    }
+  ]
+}

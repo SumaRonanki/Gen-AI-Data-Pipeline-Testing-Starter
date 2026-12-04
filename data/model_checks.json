@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "checks": [
+    {"id": "invoice_required", "op": "not_null", "column": "Invoice", "rationale": "Transaction rows should carry an invoice reference."},
+    {"id": "stock_code_required", "op": "not_null", "column": "StockCode", "rationale": "Transaction rows should carry a product code."},
+    {"id": "quantity_numeric", "op": "type", "column": "Quantity", "dtype": "numeric", "rationale": "Quantity should be numeric."},
+    {"id": "quantity_nonnegative", "op": "range", "column": "Quantity", "min": 0, "rationale": "Quantities should not be negative."},
+    {"id": "price_numeric", "op": "type", "column": "Price", "dtype": "numeric", "rationale": "Unit price should be numeric."},
+    {"id": "price_nonnegative", "op": "range", "column": "Price", "min": 0, "rationale": "Unit price should not be negative."},
+    {"id": "invoice_date_valid", "op": "type", "column": "InvoiceDate", "dtype": "datetime", "rationale": "Invoice date should be parseable."},
+    {"id": "customer_id_required", "op": "not_null", "column": "Customer ID", "rationale": "Each transaction should have a customer identifier."},
+    {"id": "customer_id_numeric", "op": "type", "column": "Customer ID", "dtype": "numeric", "rationale": "Present customer identifiers should be numeric."},
+    {"id": "description_required", "op": "not_null", "column": "Description", "rationale": "Each product row should include a description."},
+    {"id": "description_text", "op": "type", "column": "Description", "dtype": "string", "rationale": "Present descriptions should be text."},
+    {"id": "country_in_observed_domain", "op": "allowed_values", "column": "Country", "values": ["Australia", "Austria", "Bahrain", "Belgium", "Bermuda", "Canada", "Channel Islands", "Cyprus", "Czech Republic", "Denmark", "EIRE", "Finland", "France", "Germany", "Greece", "Hong Kong", "Iceland", "Israel", "Italy", "Japan", "Lebanon", "Lithuania", "Netherlands", "Norway", "Poland", "Portugal", "RSA", "Saudi Arabia", "Singapore", "Spain", "Sweden", "Switzerland", "USA", "United Arab Emirates", "United Kingdom", "Unspecified", "West Indies"], "rationale": "Country should be one of the values observed in the sample."},
+    {"id": "invoice_pattern", "op": "regex", "column": "Invoice", "pattern": "^(C)?[0-9]+$", "rationale": "Invoice identifiers are numeric with an optional cancellation prefix."}
+  ]
+}

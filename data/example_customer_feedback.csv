@@ -1,0 +1,9 @@
+response_id,rating,comment,response_date
+R001,5,Very helpful,2026-10-01
+R002,4,Clear explanation,2026-10-01
+R003,3,Could be shorter,2026-10-02
+R004,5,Easy to follow,2026-10-02
+R005,2,Hard to navigate,2026-10-03
+R006,4,Good examples,2026-10-03
+R007,5,Useful material,2026-10-04
+R008,3,Some parts were unclear,2026-10-04
